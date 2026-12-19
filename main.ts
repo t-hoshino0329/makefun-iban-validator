@@ -5,7 +5,8 @@ function run(src) {
   if (n === 0) return src;
   let buf = src;
   if (src[n - 1] !== 10) { buf = Buffer.allocUnsafe(n + 1); src.copy(buf, 0, 0, n); buf[n++] = 10; }
-  // byte -> value: digits 0..9, letters 10..35 (case-insensitive), space 64, LF 128, other 99
+  // byte -> value: digits 0..9, letters 10..35 (case-insensitive), everything else 99
+  // (space and LF are tested directly as 32 / 10 before any lookup)
   const T = new Uint8Array(256).fill(99);
   for (let c = 0; c < 10; c++) T[48 + c] = c;
   for (let c = 0; c < 26; c++) { T[65 + c] = 10 + c; T[97 + c] = 10 + c; }
